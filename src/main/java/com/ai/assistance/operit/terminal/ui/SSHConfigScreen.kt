@@ -27,7 +27,7 @@ fun SSHConfigScreen(
 ) {
     Column(modifier = Modifier.padding(16.dp)) {
         Text(
-            text = "SSH 连接配置",
+            text = "Cấu hình kết nối SSH",
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
             color = SettingsTheme.onSurfaceColor
@@ -38,7 +38,7 @@ fun SSHConfigScreen(
         if (config == null) {
             // 无配置，显示添加按钮
             Text(
-                text = "暂无SSH配置",
+                text = "Chưa có cấu hình SSH",
                 color = SettingsTheme.onSurfaceVariant,
                 modifier = Modifier.padding(bottom = 16.dp)
             )
@@ -50,7 +50,7 @@ fun SSHConfigScreen(
                     containerColor = SettingsTheme.primaryColor
                 )
             ) {
-                Text("设置 SSH 配置")
+                Text("Thiết lập cấu hình SSH")
             }
             
             if (showDialog) {
@@ -102,7 +102,7 @@ private fun SSHConfigCard(
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "认证方式: ${if (config.authType == SSHAuthType.PASSWORD) "密码" else "公钥"}",
+                text = "Xác thực: ${if (config.authType == SSHAuthType.PASSWORD) "Mật khẩu" else "Khóa công khai (Public Key)"}",
                 fontSize = 14.sp,
                 color = SettingsTheme.onSurfaceVariant
             )
@@ -126,7 +126,7 @@ private fun SSHConfigCard(
                         modifier = Modifier.padding(end = 8.dp)
                     )
                     Text(
-                        text = "提示：使用 exit 退出 SSH 回到本地终端",
+                        text = "Mẹo: Gõ exit để thoát SSH và quay lại Terminal cục bộ",
                         fontSize = 12.sp,
                         color = SettingsTheme.onSurfaceColor
                     )
@@ -146,9 +146,9 @@ private fun SSHConfigCard(
                         contentColor = SettingsTheme.primaryColor
                     )
                 ) {
-                    Icon(Icons.Default.Edit, "编辑", modifier = Modifier.size(18.dp))
+                    Icon(Icons.Default.Edit, "Sửa", modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("编辑")
+                    Text("Sửa")
                 }
                 
                 OutlinedButton(
@@ -158,9 +158,9 @@ private fun SSHConfigCard(
                         contentColor = SettingsTheme.errorColor
                     )
                 ) {
-                    Icon(Icons.Default.Delete, "删除", modifier = Modifier.size(18.dp))
+                    Icon(Icons.Default.Delete, "Xóa", modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("删除")
+                    Text("Xóa")
                 }
             }
         }
@@ -182,8 +182,8 @@ private fun SSHConfigCard(
     if (showDeleteDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
-            title = { Text("确认删除", color = SettingsTheme.onSurfaceColor) },
-            text = { Text("确定要删除此SSH配置吗？", color = SettingsTheme.onSurfaceColor) },
+            title = { Text("Xác nhận xóa", color = SettingsTheme.onSurfaceColor) },
+            text = { Text("Bạn có chắc muốn xóa cấu hình SSH này?", color = SettingsTheme.onSurfaceColor) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -194,12 +194,12 @@ private fun SSHConfigCard(
                         containerColor = SettingsTheme.errorColor
                     )
                 ) {
-                    Text("删除")
+                    Text("Xóa")
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDeleteDialog = false }) {
-                    Text("取消", color = SettingsTheme.primaryColor)
+                    Text("Hủy", color = SettingsTheme.primaryColor)
                 }
             },
             containerColor = SettingsTheme.surfaceColor
@@ -239,7 +239,7 @@ fun SSHConfigEditDialog(
         onDismissRequest = onDismiss,
         title = {
             Text(
-                text = if (config == null) "添加 SSH 配置" else "编辑 SSH 配置",
+                text = if (config == null) "Thêm cấu hình SSH" else "Chỉnh sửa cấu hình SSH",
                 color = SettingsTheme.onSurfaceColor
             )
         },
@@ -249,7 +249,7 @@ fun SSHConfigEditDialog(
                     OutlinedTextField(
                         value = host,
                         onValueChange = { host = it },
-                        label = { Text("主机地址") },
+                        label = { Text("Địa chỉ máy chủ (Host)") },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                         colors = OutlinedTextFieldDefaults.colors(
@@ -269,7 +269,7 @@ fun SSHConfigEditDialog(
                     OutlinedTextField(
                         value = port,
                         onValueChange = { port = it },
-                        label = { Text("端口") },
+                        label = { Text("Cổng (Port)") },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                         colors = OutlinedTextFieldDefaults.colors(
@@ -289,7 +289,7 @@ fun SSHConfigEditDialog(
                     OutlinedTextField(
                         value = username,
                         onValueChange = { username = it },
-                        label = { Text("用户名") },
+                        label = { Text("Tên đăng nhập") },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                         colors = OutlinedTextFieldDefaults.colors(
@@ -314,13 +314,13 @@ fun SSHConfigEditDialog(
                         FilterChip(
                             selected = authType == SSHAuthType.PASSWORD,
                             onClick = { authType = SSHAuthType.PASSWORD },
-                            label = { Text("密码认证") },
+                            label = { Text("Mật khẩu") },
                             modifier = Modifier.weight(1f)
                         )
                         FilterChip(
                             selected = authType == SSHAuthType.PUBLIC_KEY,
                             onClick = { authType = SSHAuthType.PUBLIC_KEY },
-                            label = { Text("公钥认证") },
+                            label = { Text("Khóa công khai") },
                             modifier = Modifier.weight(1f)
                         )
                     }
@@ -334,7 +334,7 @@ fun SSHConfigEditDialog(
                         OutlinedTextField(
                             value = password,
                             onValueChange = { password = it },
-                            label = { Text("密码") },
+                            label = { Text("Mật khẩu") },
                             singleLine = true,
                             visualTransformation = PasswordVisualTransformation(),
                             modifier = Modifier.fillMaxWidth(),
@@ -353,7 +353,7 @@ fun SSHConfigEditDialog(
                         OutlinedTextField(
                             value = privateKeyPath,
                             onValueChange = { privateKeyPath = it },
-                            label = { Text("私钥路径") },
+                            label = { Text("Đường dẫn Private Key") },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth(),
                             colors = OutlinedTextFieldDefaults.colors(
@@ -373,7 +373,7 @@ fun SSHConfigEditDialog(
                         OutlinedTextField(
                             value = passphrase,
                             onValueChange = { passphrase = it },
-                            label = { Text("密钥密码（可选）") },
+                            label = { Text("Passphrase (tùy chọn)") },
                             singleLine = true,
                             visualTransformation = PasswordVisualTransformation(),
                             modifier = Modifier.fillMaxWidth(),
@@ -409,13 +409,13 @@ fun SSHConfigEditDialog(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "启用心跳包",
+                                text = "Bật gói tin giữ kết nối (Keep-alive)",
                                 color = SettingsTheme.onSurfaceColor,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Medium
                             )
                             Text(
-                                text = "防止连接因闲置而断开",
+                                text = "Tránh bị ngắt kết nối khi nhàn rỗi",
                                 color = SettingsTheme.onSurfaceVariant,
                                 fontSize = 12.sp
                             )
@@ -439,7 +439,7 @@ fun SSHConfigEditDialog(
                         OutlinedTextField(
                             value = keepAliveInterval,
                             onValueChange = { keepAliveInterval = it },
-                            label = { Text("心跳间隔（秒）") },
+                            label = { Text("Chu kỳ giữ kết nối (giây)") },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth(),
                             colors = OutlinedTextFieldDefaults.colors(
@@ -457,7 +457,7 @@ fun SSHConfigEditDialog(
                     
                     item {
                         Text(
-                            text = "💡 建议设置为 30-60 秒，每隔此时间向服务器发送心跳",
+                            text = "💡 Khuyên dùng 30-60 giây để duy trì kết nối ổn định",
                             color = SettingsTheme.onSurfaceVariant,
                             fontSize = 11.sp,
                             modifier = Modifier.padding(horizontal = 4.dp)
@@ -485,13 +485,13 @@ fun SSHConfigEditDialog(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "启用反向挂载",
+                                text = "Bật Reverse Mount",
                                 color = SettingsTheme.onSurfaceColor,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Medium
                             )
                             Text(
-                                text = "允许远程服务器挂载本地文件系统",
+                                text = "Cho phép máy chủ từ xa truy cập tệp nội bộ",
                                 color = SettingsTheme.onSurfaceVariant,
                                 fontSize = 12.sp
                             )
@@ -519,25 +519,25 @@ fun SSHConfigEditDialog(
                     ) {
                         Column(modifier = Modifier.padding(12.dp)) {
                             Text(
-                                text = "📋 反向挂载说明",
+                                text = "📋 Hướng dẫn Reverse Mount",
                                 color = SettingsTheme.primaryColor,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Bold
                             )
                             Spacer(Modifier.height(6.dp))
                             Text(
-                                text = "• 本地需要：openssh-server（在环境配置中安装）",
+                                text = "• Trên máy (Android): cần openssh-server (cài trong Thiết lập môi trường)",
                                 color = SettingsTheme.onSurfaceColor,
                                 fontSize = 12.sp
                             )
                             Text(
-                                text = "• 远程需要：sshfs（在远程服务器安装）",
+                                text = "• Máy chủ từ xa: cần cài sshfs",
                                 color = SettingsTheme.onSurfaceColor,
                                 fontSize = 12.sp
                             )
                             Spacer(Modifier.height(4.dp))
                             Text(
-                                text = "启用后，远程服务器可通过 ~/storage 和 ~/sdcard 访问本地文件",
+                                text = "Khi bật, máy chủ từ xa có thể truy cập tệp qua ~/storage và ~/sdcard",
                                 color = SettingsTheme.onSurfaceVariant,
                                 fontSize = 11.sp
                             )
@@ -553,7 +553,7 @@ fun SSHConfigEditDialog(
                         OutlinedTextField(
                             value = remoteTunnelPort,
                             onValueChange = { remoteTunnelPort = it },
-                            label = { Text("远程隧道端口") },
+                            label = { Text("Cổng đường hầm từ xa") },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth(),
                             colors = OutlinedTextFieldDefaults.colors(
@@ -573,7 +573,7 @@ fun SSHConfigEditDialog(
                         OutlinedTextField(
                             value = localSshPort,
                             onValueChange = { localSshPort = it },
-                            label = { Text("本地SSH端口") },
+                            label = { Text("Cổng SSH cục bộ") },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth(),
                             colors = OutlinedTextFieldDefaults.colors(
@@ -593,7 +593,7 @@ fun SSHConfigEditDialog(
                         OutlinedTextField(
                             value = localSshUsername,
                             onValueChange = { localSshUsername = it },
-                            label = { Text("本地SSH用户名") },
+                            label = { Text("Tên đăng nhập SSH cục bộ") },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth(),
                             colors = OutlinedTextFieldDefaults.colors(
@@ -613,7 +613,7 @@ fun SSHConfigEditDialog(
                         OutlinedTextField(
                             value = localSshPassword,
                             onValueChange = { localSshPassword = it },
-                            label = { Text("本地SSH密码") },
+                            label = { Text("Mật khẩu SSH cục bộ") },
                             singleLine = true,
                             visualTransformation = PasswordVisualTransformation(),
                             modifier = Modifier.fillMaxWidth(),
@@ -660,12 +660,12 @@ fun SSHConfigEditDialog(
                     containerColor = SettingsTheme.primaryColor
                 )
             ) {
-                Text("保存")
+                Text("Lưu")
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("取消", color = SettingsTheme.primaryColor)
+                Text("Hủy", color = SettingsTheme.primaryColor)
             }
         },
         containerColor = SettingsTheme.surfaceColor

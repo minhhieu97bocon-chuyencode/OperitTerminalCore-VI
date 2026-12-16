@@ -14,34 +14,34 @@ class SourceManager(context: Context) {
 
     // 定义所有内置的源
     private val builtInAptSources = listOf(
-        MirrorSource("tuna_apt", "清华源", "https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/", true),
-        MirrorSource("bfsu_apt", "北外源", "https://mirrors.bfsu.edu.cn/ubuntu-ports/", true),
-        MirrorSource("aliyun_apt", "阿里源", "https://mirrors.aliyun.com/ubuntu-ports/", true),
-        MirrorSource("ustc_apt", "中科大源", "https://mirrors.ustc.edu.cn/ubuntu-ports/", true),
-        MirrorSource("official_apt", "官方源", "http://ports.ubuntu.com/ubuntu-ports/", false)
+        MirrorSource("tuna_apt", "Tsinghua (TUNA)", "https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/", true),
+        MirrorSource("bfsu_apt", "BFSU", "https://mirrors.bfsu.edu.cn/ubuntu-ports/", true),
+        MirrorSource("aliyun_apt", "Aliyun", "https://mirrors.aliyun.com/ubuntu-ports/", true),
+        MirrorSource("ustc_apt", "USTC", "https://mirrors.ustc.edu.cn/ubuntu-ports/", true),
+        MirrorSource("official_apt", "Chính thức (Official)", "http://ports.ubuntu.com/ubuntu-ports/", false)
     )
 
     private val builtInPipSources = listOf(
-        MirrorSource("tuna_pip", "清华源", "https://pypi.tuna.tsinghua.edu.cn/simple", true),
-        MirrorSource("bfsu_pip", "北外源", "https://mirrors.bfsu.edu.cn/pypi/web/simple", true),
-        MirrorSource("aliyun_pip", "阿里源", "https://mirrors.aliyun.com/pypi/simple/", true),
-        MirrorSource("ustc_pip", "中科大源", "https://pypi.mirrors.ustc.edu.cn/simple/", true),
-        MirrorSource("official_pip", "官方源", "https://pypi.org/simple", true)
+        MirrorSource("tuna_pip", "Tsinghua (TUNA)", "https://pypi.tuna.tsinghua.edu.cn/simple", true),
+        MirrorSource("bfsu_pip", "BFSU", "https://mirrors.bfsu.edu.cn/pypi/web/simple", true),
+        MirrorSource("aliyun_pip", "Aliyun", "https://mirrors.aliyun.com/pypi/simple/", true),
+        MirrorSource("ustc_pip", "USTC", "https://pypi.mirrors.ustc.edu.cn/simple/", true),
+        MirrorSource("official_pip", "Chính thức (Official)", "https://pypi.org/simple", true)
     )
     
     private val builtInNpmSources = listOf(
-        MirrorSource("taobao_npm", "淘宝源", "https://registry.npmmirror.com/", true),
-        MirrorSource("tencent_npm", "腾讯源", "https://mirrors.cloud.tencent.com/npm/", true),
-        MirrorSource("huawei_npm", "华为源", "https://repo.huaweicloud.com/repository/npm/", true),
-        MirrorSource("official_npm", "官方源", "https://registry.npmjs.org/", true)
+        MirrorSource("taobao_npm", "npmmirror (Taobao)", "https://registry.npmmirror.com/", true),
+        MirrorSource("tencent_npm", "Tencent Cloud", "https://mirrors.cloud.tencent.com/npm/", true),
+        MirrorSource("huawei_npm", "Huawei Cloud", "https://repo.huaweicloud.com/repository/npm/", true),
+        MirrorSource("official_npm", "Chính thức (Official)", "https://registry.npmjs.org/", true)
     )
     
     private val builtInRustSources = listOf(
-        MirrorSource("ustc_rust", "中科大源", "https://mirrors.ustc.edu.cn/rust-static", true),
-        MirrorSource("tuna_rust", "清华源", "https://mirrors.tuna.tsinghua.edu.cn/rustup", true),
-        MirrorSource("bfsu_rust", "北外源", "https://mirrors.bfsu.edu.cn/rustup", true),
-        MirrorSource("sjtu_rust", "上海交大源", "https://mirrors.sjtug.sjtu.edu.cn/rust-static", true),
-        MirrorSource("official_rust", "官方源", "https://static.rust-lang.org", true)
+        MirrorSource("ustc_rust", "USTC", "https://mirrors.ustc.edu.cn/rust-static", true),
+        MirrorSource("tuna_rust", "Tsinghua (TUNA)", "https://mirrors.tuna.tsinghua.edu.cn/rustup", true),
+        MirrorSource("bfsu_rust", "BFSU", "https://mirrors.bfsu.edu.cn/rustup", true),
+        MirrorSource("sjtu_rust", "SJTU", "https://mirrors.sjtug.sjtu.edu.cn/rust-static", true),
+        MirrorSource("official_rust", "Chính thức (Official)", "https://static.rust-lang.org", true)
     )
 
     // 获取自定义源

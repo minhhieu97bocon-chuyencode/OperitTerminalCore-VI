@@ -2,6 +2,7 @@ package com.ai.assistance.operit.terminal.ui
 
 import android.os.Build
 import androidx.annotation.RequiresApi
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -104,7 +105,7 @@ fun SetupScreen(
                     packages = listOf(
                         PackageItem("ssh", context.getString(com.ai.assistance.operit.terminal.R.string.package_ssh_client_name), "ssh", context.getString(com.ai.assistance.operit.terminal.R.string.package_ssh_client_desc)),
                         PackageItem("sshpass", context.getString(com.ai.assistance.operit.terminal.R.string.package_sshpass_name), "sshpass", context.getString(com.ai.assistance.operit.terminal.R.string.package_sshpass_desc)),
-                        PackageItem("openssh-server", "OpenSSH 服务器", "openssh-server", "用于反向隧道挂载本地文件系统")
+                        PackageItem("openssh-server", "Máy chủ OpenSSH", "openssh-server", "Dùng cho Reverse Tunnel gắn hệ thống tệp cục bộ")
                     )
                 ),
                 PackageCategory(
@@ -226,7 +227,7 @@ fun SetupScreen(
                         }
                         onSetup(commandsToRun.value)
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF006400))
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF10B981))
                 ) {
                     Text(context.getString(com.ai.assistance.operit.terminal.R.string.dialog_confirm), color = Color.White)
                 }
@@ -234,21 +235,21 @@ fun SetupScreen(
             dismissButton = {
                 Button(
                     onClick = { showSetupDialog = false },
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4A4A4A))
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF26334D))
                 ) {
                     Text(context.getString(com.ai.assistance.operit.terminal.R.string.dialog_cancel), color = Color.White)
                 }
             },
-            containerColor = Color(0xFF2D2D2D),
+            containerColor = Color(0xFF161F32),
             titleContentColor = Color.White,
-            textContentColor = Color.Gray
+            textContentColor = Color(0xFFCBD5E1)
         )
     }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF1A1A1A))
+            .background(Color(0xFF0B1120))
             .padding(16.dp)
     ) {
         // 标题
@@ -262,7 +263,7 @@ fun SetupScreen(
         
         Text(
             text = context.getString(com.ai.assistance.operit.terminal.R.string.setup_subtitle),
-            color = Color.Gray,
+            color = Color(0xFF94A3B8),
             fontSize = 14.sp,
             modifier = Modifier.padding(bottom = 16.dp)
         )
@@ -291,14 +292,14 @@ fun SetupScreen(
                     )
                     Column {
                         Text(
-                            text = "SSH 模式警告",
+                            text = "Cảnh báo chế độ SSH",
                             color = Color(0xFFFFA500),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "本页面在 SSH 模式下检测不准确，请自行手动配置 pnpm 和 python。",
+                            text = "Trang này kiểm tra chưa chính xác ở chế độ SSH, vui lòng tự cấu hình pnpm và python thủ công.",
                             color = Color.White,
                             fontSize = 12.sp,
                             lineHeight = 16.sp
@@ -334,8 +335,9 @@ fun SetupScreen(
         ) {
             Button(
                 onClick = onBack,
-                modifier = Modifier.weight(1f),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4A4A4A))
+                modifier = Modifier.weight(1f).height(48.dp),
+                shape = RoundedCornerShape(24.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF26334D))
             ) {
                 Text(context.getString(com.ai.assistance.operit.terminal.R.string.skip), color = Color.White)
             }
@@ -442,8 +444,9 @@ fun SetupScreen(
                     commandsToRun.value = commands
                     showSetupDialog = true
                 },
-                modifier = Modifier.weight(1f),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF006400))
+                modifier = Modifier.weight(1f).height(48.dp),
+                shape = RoundedCornerShape(24.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF10B981))
             ) {
                 Text(context.getString(com.ai.assistance.operit.terminal.R.string.start_setup), color = Color.White)
             }
@@ -464,8 +467,10 @@ private fun CategoryCard(
     
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF2D2D2D)),
-        shape = RoundedCornerShape(8.dp)
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF161F32)),
+        border = BorderStroke(1.dp, Color(0xFF26334D)),
+        shape = RoundedCornerShape(16.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column(
             modifier = Modifier.padding(16.dp)
@@ -482,23 +487,29 @@ private fun CategoryCard(
                     Text(
                         text = category.name,
                         color = Color.White,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.SemiBold
                     )
                     // Operit必须标签 - 第二行
                     if (category.id == "nodejs" || category.id == "python") {
-                        Text(
-                            text = "(${context.getString(com.ai.assistance.operit.terminal.R.string.operit_required)})",
-                            color = Color(0xFFFFA500), // Orange color
-                            fontSize = 8.sp,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(top = 2.dp)
-                        )
+                        Surface(
+                            color = Color(0xFFF59E0B).copy(alpha = 0.16f),
+                            shape = RoundedCornerShape(6.dp),
+                            modifier = Modifier.padding(top = 4.dp)
+                        ) {
+                            Text(
+                                text = context.getString(com.ai.assistance.operit.terminal.R.string.operit_required),
+                                color = Color(0xFFFBBF24),
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                            )
+                        }
                     }
                     // 描述 - 第三行
                     Text(
                         text = category.description,
-                        color = Color.Gray,
+                        color = Color(0xFF94A3B8),
                         fontSize = 12.sp,
                         modifier = Modifier.padding(top = 2.dp)
                     )
@@ -520,7 +531,7 @@ private fun CategoryCard(
                             }
                         },
                         colors = CheckboxDefaults.colors(
-                            checkedColor = Color(0xFF006400),
+                            checkedColor = Color(0xFF10B981),
                             uncheckedColor = Color.Gray
                         )
                     )
@@ -594,9 +605,9 @@ private fun PackageItem(
                 onCheckedChange = onSelectionChange,
                 enabled = !isInstalled,
                 colors = CheckboxDefaults.colors(
-                    checkedColor = Color(0xFF006400),
+                    checkedColor = Color(0xFF10B981),
                     uncheckedColor = Color.Gray,
-                    disabledCheckedColor = Color(0xFF006400).copy(alpha = 0.5f)
+                    disabledCheckedColor = Color(0xFF10B981).copy(alpha = 0.5f)
                 )
             )
         }
@@ -623,7 +634,7 @@ private fun PackageItem(
             if (packageItem.description.isNotEmpty()) {
                 Text(
                     text = packageItem.description,
-                    color = Color.Gray,
+                    color = Color(0xFF94A3B8),
                     fontSize = 11.sp,
                     modifier = Modifier.padding(top = 2.dp)
                 )

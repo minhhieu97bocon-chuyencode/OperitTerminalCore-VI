@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SetupScreen -->
+    <string name="setup_title">Thiết lập môi trường</string>
+    <string name="setup_subtitle">Chọn môi trường phát triển và công cụ cần cài đặt (hỗ trợ cài song song)</string>
+    <string name="skip">Bỏ qua</string>
+    <string name="start_setup">Bắt đầu cài đặt</string>
+    <string name="select_all">Chọn tất cả</string>
+    <string name="expand">Mở rộng</string>
+    <string name="collapse">Thu gọn</string>
+    <string name="installed">Đã cài</string>
+    <string name="operit_required">Operit bắt buộc</string>
+    
+    <!-- Dialog -->
+    <string name="setup_dialog_title">Lưu ý</string>
+    <string name="setup_dialog_message">Quá trình thiết lập môi trường sắp bắt đầu và có thể mất một chút thời gian. Vui lòng giữ ứng dụng ở tiền cảnh hoặc bật chế độ cửa sổ nổi để đảm bảo cài đặt trơn tru.\n\nNếu quá trình bị gián đoạn ngoài ý muốn, đừng lo lắng. Lần sau khi quay lại trang này và bắt đầu lại, hệ thống sẽ tự động tiếp tục từ tiến độ trước đó.</string>
+    <string name="dialog_confirm">Đã hiểu</string>
+    <string name="dialog_cancel">Hủy</string>
+    
+    <!-- Package Categories -->
+    <string name="category_nodejs_name">Môi trường Node.js</string>
+    <string name="category_nodejs_desc">Môi trường phát triển Node.js và frontend</string>
+    <string name="category_python_name">Môi trường Python</string>
+    <string name="category_python_desc">Môi trường phát triển Python</string>
+    <string name="category_java_name">Môi trường Java</string>
+    <string name="category_java_desc">Môi trường phát triển Java</string>
+    <string name="category_rust_name">Môi trường Rust (Cargo)</string>
+    <string name="category_rust_desc">Môi trường phát triển Rust và trình quản lý gói</string>
+    <string name="category_go_name">Môi trường Go</string>
+    <string name="category_go_desc">Môi trường ngôn ngữ lập trình Go</string>
+    <string name="category_ssh_name">Công cụ SSH</string>
+    <string name="category_ssh_desc">Trình khách SSH và công cụ xác thực mật khẩu</string>
+    
+    <!-- Package Items -->
+    <string name="package_nodejs_name">Node.js</string>
+    <string name="package_nodejs_desc">Trình chạy JavaScript</string>
+    <string name="package_pnpm_name">PNPM</string>
+    <string name="package_pnpm_desc">Trình quản lý gói tốc độ cao và TypeScript</string>
+    <string name="package_python_link_name">Liên kết Python</string>
+    <string name="package_python_link_desc">Ánh xạ lệnh python sang python3</string>
+    <string name="package_python_venv_name">Virtual Environment</string>
+    <string name="package_python_venv_desc">Hỗ trợ môi trường ảo Python</string>
+    <string name="package_python_pip_name">Pip</string>
+    <string name="package_python_pip_desc">Trình quản lý gói Python</string>
+    <string name="package_uv_name">uv</string>
+    <string name="package_uv_desc">Trình cài đặt gói Python siêu tốc viết bằng Rust</string>
+    <string name="package_openjdk_name">OpenJDK 17</string>
+    <string name="package_openjdk_desc">Môi trường phát triển Java 17</string>
+    <string name="package_gradle_name">Gradle</string>
+    <string name="package_gradle_desc">Công cụ tự động hóa build hiện đại</string>
+    <string name="package_rust_name">Rust &amp; Cargo</string>
+    <string name="package_rust_desc">Cài đặt bộ công cụ Rust qua rustup</string>
+    <string name="package_go_name">Go</string>
+    <string name="package_go_desc">Ngôn ngữ lập trình Go</string>
+    <string name="package_ssh_client_name">SSH Client</string>
+    <string name="package_ssh_client_desc">Trình kết nối SSH</string>
+    <string name="package_sshpass_name">sshpass</string>
+    <string name="package_sshpass_desc">Công cụ tự động nhập mật khẩu SSH</string>
+    
+    <!-- SettingsScreen -->
+    <string name="settings_title">Cài đặt</string>
+    <string name="back">Quay lại</string>
+    
+    <!-- FTP Server Section -->
+    <string name="ftp_server_title">Máy chủ tệp FTP</string>
+    <string name="ftp_server_stopping">Đang dừng…</string>
+    <string name="ftp_server_stop">Dừng</string>
+    <string name="ftp_server_start">Khởi động</string>
+    <string name="ftp_server_tip">💡 Mẹo: Dùng ứng dụng FTP kết nối tới địa chỉ trên để truy cập hệ thống tệp Ubuntu</string>
+    <string name="ftp_server_suggestion">📱 Gợi ý: Bật chế độ cửa sổ nổi để giữ ứng dụng chạy nền và đảm bảo dịch vụ FTP luôn sẵn sàng</string>
+    
+    <!-- Storage Management Section -->
+    <string name="storage_management_title">Quản lý bộ nhớ</string>
+    <string name="ubuntu_environment_size">Dung lượng môi trường Ubuntu: %s</string>
+    <string name="refresh_size_calculating">Đang tính…</string>
+    <string name="refresh_size">Làm mới</string>
+    <string name="reset_environment">Đặt lại</string>
+    
+    <!-- Project Section -->
+    <string name="project_address_title">Kho mã nguồn dự án</string>
+    <string name="project_name">AAswordman/OperitTerminal</string>
+    <string name="visit_project">Mở trang</string>
+    <string name="check_updates">Kiểm tra</string>
+    <string name="update_now">Cập nhật</string>
+    
+    <!-- Reset Environment Dialog -->
+    <string name="reset_dialog_title">⚠️ Thao tác nguy hiểm</string>
+    <string name="reset_dialog_description">Thao tác này sẽ xóa hoàn toàn môi trường ảo Ubuntu, bao gồm:</string>
+    <string name="reset_dialog_item1">• Toàn bộ gói phần mềm đã cài đặt</string>
+    <string name="reset_dialog_item2">• Dữ liệu người dùng và tệp cấu hình</string>
+    <string name="reset_dialog_item3">• Tệp hệ thống và thiết lập môi trường</string>
+    <string name="reset_dialog_warning">Sau khi xóa, môi trường Ubuntu sẽ cần khởi tạo lại và có thể mất vài phút.</string>
+    <string name="reset_dialog_ftp_warning">Máy chủ FTP cũng sẽ bị dừng. Bạn có chắc muốn tiếp tục?</string>
+    <string name="reset_confirm">Xác nhận đặt lại</string>
+    
+    <!-- SettingsViewModel -->
+    <string name="cache_size_default">Nhấn để làm mới</string>
+    <string name="update_status_default">Nhấn để kiểm tra cập nhật</string>
+    <string name="ftp_server_not_running">Máy chủ FTP chưa chạy</string>
+    <string name="cache_calculating">Đang tính toán…</string>
+    <string name="cache_calculation_cancelled">Đã hủy tính toán</string>
+    <string name="cache_calculation_failed">Tính toán thất bại</string>
+    <string name="environment_resetting">Đang đặt lại môi trường…</string>
+    <string name="environment_reset_complete">Đã đặt lại môi trường (cần khởi động lại)</string>
+    <string name="environment_reset_failed">Đặt lại thất bại: %s</string>
+    <string name="checking_updates">Đang kiểm tra cập nhật…</string>
+    <string name="update_available">Có bản cập nhật mới: %1$s (hiện tại: %2$s)</string>
+    <string name="up_to_date">Đã là bản mới nhất (%s)</string>
+    <string name="update_check_failed">Kiểm tra thất bại: %s</string>
+    <string name="ftp_server_starting">Đang khởi động máy chủ FTP…</string>
+    <string name="ftp_server_start_failed_env">Khởi động thất bại (hãy đảm bảo Ubuntu đã được khởi tạo)</string>
+    <string name="ftp_server_start_failed">Khởi động thất bại: %s</string>
+    <string name="ftp_server_stopping_progress">Đang dừng máy chủ FTP…</string>
+    <string name="ftp_server_stopped">Đã dừng máy chủ FTP</string>
+    <string name="ftp_server_stop_failed">Dừng thất bại</string>
+    <string name="ftp_server_stop_failed_with_error">Dừng thất bại: %s</string>
+    
+    <!-- TerminalHome -->
+    <string name="confirm_delete_session">Xác nhận xóa phiên</string>
+    <string name="delete_session_message">Bạn có chắc muốn xóa phiên \"%s\"?\n\nHành động này không thể hoàn tác và toàn bộ dữ liệu trong phiên sẽ bị mất vĩnh viễn.</string>
+    <string name="delete">Xóa</string>
+    <string name="cancel">Hủy</string>
+    <string name="new_session">Phiên mới</string>
+    <string name="close_session">Đóng phiên</string>
+    <string name="executing">Đang chạy…</string>
+    <string name="interrupt_key">Ctrl+C</string>
+    <string name="interrupt">Ngắt lệnh</string>
+    <string name="environment_setup">Thiết lập môi trường</string>
+    <string name="terminal_exited_with_code">Terminal đã thoát với mã %1$d</string>
+    <string name="settings">Cài đặt</string>
+    
+    <!-- Additional new strings -->
+    <string name="initializing">Đang khởi tạo...</string>
+    <string name="new_version_found">Tìm thấy phiên bản mới: %1$s</string>
+    <string name="update_check_failed_short">Kiểm tra cập nhật thất bại</string>
+    <string name="cannot_open_browser">Không thể mở trình duyệt</string>
+    <string name="ftp_server_running_info">Máy chủ FTP đang chạy\nĐịa chỉ: %1$s:%2$s\nTên đăng nhập: %3$s\nMật khẩu: %4$s\nThư mục gốc: Hệ thống tệp Ubuntu</string>
+    <string name="unknown_session">Phiên không xác định</string>
+    
+    <!-- SSH Tools Check -->
+    <string name="ssh_tools_missing_title">Chưa cài đặt công cụ SSH</string>
+    <string name="ssh_tools_missing_message">Để bật kết nối SSH cần có các công cụ sau:\n\n• ssh - Trình khách SSH\n• sshpass - Công cụ xác thực mật khẩu SSH\n\nVui lòng vào trang \"Thiết lập môi trường\" để cài đặt công cụ SSH.</string>
+    <string name="go_to_setup">Đi tới Thiết lập</string>
+    <string name="checking_ssh_tools">Đang kiểm tra công cụ SSH...</string>
+    
+    <!-- Shared TMP Settings -->
+    <string name="shared_tmp_title">Dùng chung thư mục tạm (/tmp)</string>
+    <string name="shared_tmp_enabled_desc">Đã bật - Android và Ubuntu dùng chung thư mục /tmp</string>
+    <string name="shared_tmp_disabled_desc">Đã tắt - Ubuntu dùng thư mục /tmp riêng</string>
+    <string name="shared_tmp_note">Lưu ý: Một số thiết bị có thể gặp lỗi tương thích ở chế độ dùng chung. Hãy thử tắt tùy chọn này nếu gặp sự cố</string>
+
+    <string name="chroot_mode_title">Chế độ chroot</string>
+    <string name="chroot_mode_enabled_desc">Đã bật - Khởi chạy Ubuntu qua chroot (Cần quyền Root)</string>
+    <string name="chroot_mode_disabled_desc">Đã tắt - Khởi chạy Ubuntu qua proot</string>
+    <string name="chroot_mode_note">Lưu ý: Chế độ chroot gắn trực tiếp /proc, /sys, /dev (gồm /dev/pts) vào môi trường Ubuntu. Người dùng Root vui lòng cân nhắc khi sử dụng. Chế độ này yêu cầu máy đã root và cấp quyền root cho ứng dụng, nếu không quá trình khởi động sẽ thất bại</string>
+    <string name="chroot_mount_check">Kiểm tra Mount</string>
+    <string name="chroot_mount_unmount">Gỡ Mount</string>
+    <string name="chroot_mount_status_idle">Chưa kiểm tra các điểm mount chroot</string>
+    <string name="chroot_mount_status_checking">Đang kiểm tra điểm mount chroot…</string>
+    <string name="chroot_mount_status_unmounting">Đang gỡ điểm mount chroot…</string>
+    <string name="chroot_mount_status_none">Không phát hiện điểm mount cứng chroot nào đang hoạt động</string>
+    <string name="chroot_mount_status_detected">Phát hiện %1$d điểm mount cứng chroot đang hoạt động</string>
+    <string name="chroot_mount_status_unmounted">Đã gỡ %1$d điểm mount cứng chroot</string>
+    <string name="chroot_mount_status_failed">Thao tác mount thất bại: %1$s</string>
+    <string name="chroot_mount_details_title">Các điểm mount hiện tại:</string>
+    
+    <!-- SSH Settings -->
+    <string name="ssh_enable_title">Bật kết nối SSH</string>
+    <string name="ssh_use_remote_desc">Đang dùng Terminal SSH từ xa</string>
+    <string name="ssh_use_local_desc">Đang dùng Terminal cục bộ</string>
+    <string name="ssh_reverse_mount_enabled"> Đã bật Reverse Mount</string>
+    <string name="ssh_reverse_mount_desc">Máy chủ từ xa có thể truy cập tệp nội bộ qua ~/storage và ~/sdcard</string>
+    <string name="ssh_config_required">Vui lòng cấu hình kết nối SSH trước</string>
+    <string name="openssh_missing_title">Thiếu OpenSSH Server</string>
+    <string name="openssh_missing_desc">Để bật Reverse Mount cần có các thành phần sau:</string>
+    <string name="openssh_local_component">✓ Cục bộ (Android): openssh-server</string>
+    <string name="openssh_go_to_install">  → Vào Thiết lập môi trường để cài đặt</string>
+    <string name="openssh_remote_component">✓ Máy chủ từ xa: sshfs</string>
+    <string name="openssh_remote_install">  → Chạy lệnh trên máy chủ từ xa:</string>
+    <string name="openssh_install_ubuntu_cmd">     apt install sshfs  # Ubuntu/Debian</string>
+    <string name="openssh_install_centos_cmd">     yum install fuse-sshfs  # CentOS/RHEL</string>
+    <string name="openssh_install_button">Cài đặt openssh-server</string>
+    
+    <!-- Font Settings -->
+    <string name="font_settings_title">Cài đặt phông chữ Terminal</string>
+    <string name="font_size_title">Cỡ chữ</string>
+    <string name="target_fps_title">Tốc độ khung hình (FPS)</string>
+    <string name="font_path_title">Đường dẫn tệp phông chữ</string>
+    <string name="font_name_title">Tên phông chữ hệ thống</string>
+    <string name="font_not_set">Chưa thiết lập (dùng phông mặc định)</string>
+    <string name="font_reset_default">Khôi phục mặc định</string>
+    <string name="font_size_dialog_title">Đặt cỡ chữ</string>
+    <string name="font_size_label">Cỡ chữ (sp)</string>
+    <string name="target_fps_dialog_title">Đặt tốc độ khung hình</string>
+    <string name="target_fps_label">FPS mục tiêu</string>
+    <string name="target_fps_hint">Khoảng: 15-120. Khuyên dùng: 30-60. Giá trị cao mượt hơn nhưng tốn pin hơn.</string>
+    <string name="font_path_dialog_title">Đặt đường dẫn tệp phông chữ</string>
+    <string name="font_path_label">Đường dẫn tệp phông</string>
+    <string name="font_path_hint">Để trống để dùng phông chữ mặc định</string>
+    <string name="font_name_dialog_title">Đặt tên phông hệ thống</string>
+    <string name="font_name_label">Tên phông hệ thống</string>
+    <string name="font_name_placeholder">VD: monospace, serif, sans-serif</string>
+    <string name="font_name_hint">Để trống để dùng phông mặc định. Giá trị phổ biến: monospace, serif, sans-serif</string>
+
+    <!-- Virtual Keyboard Settings -->
+    <string name="virtual_keyboard_settings_title">Cài đặt bàn phím ảo</string>
+    <string name="virtual_keyboard_custom_title">Tùy chỉnh 2 hàng phím</string>
+    <string name="virtual_keyboard_dialog_title">Chỉnh sửa 2 hàng phím</string>
+    <string name="virtual_keyboard_reset_default">Khôi phục mặc định</string>
+    <string name="virtual_keyboard_row_one">Hàng 1</string>
+    <string name="virtual_keyboard_row_two">Hàng 2</string>
+    <string name="virtual_keyboard_key_label">Chữ hiển thị</string>
+    <string name="virtual_keyboard_key_value">Giá trị gửi</string>
+    <string name="virtual_keyboard_action_send">Gửi</string>
+    <string name="virtual_keyboard_action_ctrl">CTRL</string>
+    <string name="virtual_keyboard_action_alt">ALT</string>
+    <string name="virtual_keyboard_value_hint">Ký tự thoát: \\e (ESC), \\t (Tab), \\n, \\r, \\\\.</string>
+    
+    <!-- Source Management -->
+    <string name="source_management_title">Quản lý nguồn phần mềm</string>
+    <string name="source_current">Nguồn hiện tại: %s</string>
+    <string name="select_source_title">Chọn nguồn %s</string>
+    
+    <!-- Common Actions -->
+    <string name="confirm">Xác nhận</string>
+    <string name="add">Thêm</string>
+    <string name="delete_source">Xóa</string>
+    <string name="add_custom_source_title">Thêm nguồn %s tùy chỉnh</string>
+    <string name="source_name_label">Tên nguồn</string>
+    <string name="source_url_label">URL nguồn</string>
+    <string name="terminal_accessibility_line">Dòng %1$d: %2$s</string>
+    <string name="terminal_accessibility_session_tab">Phiên "%1$s"</string>
+    <string name="terminal_accessibility_current_session_tab">Phiên hiện tại "%1$s"</string>
+    <string name="terminal_accessibility_close_session_tab">Đóng phiên "%1$s"</string>
+</resources>
